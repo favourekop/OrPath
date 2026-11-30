@@ -23,6 +23,12 @@ type EngagementStats = {
 
 const number = (value?: number) => (value ?? 0).toLocaleString();
 
+const streakStages = [
+  {days:365,title:"AmBlessed",symbol:"👑"},{days:270,title:"Grace",symbol:"🙏"},{days:180,title:"Gallant",symbol:"🛡️"},{days:150,title:"Favour",symbol:"🌟"},{days:120,title:"Victory",symbol:"🏆"},{days:100,title:"Self-Control",symbol:"💎"},{days:90,title:"Gentleness",symbol:"🕊️"},{days:80,title:"Faithfulness",symbol:"✨"},{days:70,title:"Goodness",symbol:"🌿"},{days:60,title:"Kindness",symbol:"🤝"},{days:50,title:"Patience",symbol:"🌱"},{days:40,title:"Peace",symbol:"🕊️"},{days:30,title:"Joy",symbol:"😊"},{days:20,title:"Love",symbol:"❤️"}
+];
+function stageFor(days:number){return streakStages.find(stage=>days>=stage.days) ?? null;}
+
+
 export default async function AdminAnalyticsPage() {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -58,12 +64,22 @@ export default async function AdminAnalyticsPage() {
       <div className="practice-grid" style={{ marginTop: 26 }}>
         {cards.map(({label,value,icon:Icon,detail})=><section className="practice-card" key={label} style={{ minHeight: 142, cursor: "default" }}><span className="practice-icon"><Icon size={19}/></span><span className="card-overline">{label}</span><strong style={{ fontSize: 30 }}>{statsError ? "—" : value}</strong><span style={{ fontSize: 10, color: "var(--subtext)" }}>{detail}</span></section>)}
       </div>
+      <section className="continue-panel" style={{ marginTop: 18 }}>
+        <div className="panel-heading"><div><span className="section-kicker">MILESTONE OVERVIEW · OPT-IN LEADERS</span><h2>Achievement stages</h2></div><Flame size={20}/></div>
+        <p style={{color:"var(--subtext)",fontSize:11,lineHeight:1.7,marginTop:8}}>Badge counts below reflect the visible opt-in top-20 leaderboard, not every OrPath member. Member identities and streaks remain private unless they opt in.</p>
+        <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(125px,1fr))",gap:9,marginTop:14}}>
+          {streakStages.slice().reverse().map(stage=><div key={stage.days} style={{padding:12,border:"1px solid var(--border)",borderRadius:12}}>
+            <strong style={{fontSize:18}}>{totals?.streak_leaderboard?.filter(member=>member.longest_streak>=stage.days).length ?? 0}</strong>
+            <div style={{fontSize:11,fontWeight:700,marginTop:4}}>{stage.symbol} {stage.title}</div><div style={{fontSize:9,color:"var(--subtext)"}}>{stage.days}-day milestone</div>
+          </div>)}
+        </div>
+      </section>
       <section className="continue-panel" style={{ marginTop: 22 }}>
         <div className="panel-heading"><div><span className="section-kicker">READING CONSISTENCY · OPT-IN ONLY</span><h2>Streak leaderboard</h2></div><Flame size={20}/></div>
         <p style={{ color: "var(--subtext)", fontSize: 11, lineHeight: 1.7, marginTop: 8 }}>Only members who explicitly opt in to leaderboard visibility appear here. Streaks count days with completed Bible chapters, not page views.</p>
         {!statsError && (totals?.streak_leaderboard?.length ?? 0) > 0 ? <div style={{ overflowX: "auto", marginTop: 14 }}><table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12, textAlign: "left" }}>
-          <thead><tr style={{ color: "var(--subtext)" }}><th style={{ padding: "10px 8px" }}>Member</th><th style={{ padding: "10px 8px" }}>Current streak</th><th style={{ padding: "10px 8px" }}>Personal best</th></tr></thead>
-          <tbody>{totals!.streak_leaderboard!.map((member,index)=><tr key={index} style={{ borderTop: "1px solid var(--border)" }}><td style={{ padding: "12px 8px" }}>{member.display_name || "OrPath reader"}</td><td style={{ padding: "12px 8px", fontWeight: 700 }}>🔥 {number(member.current_streak)} days</td><td style={{ padding: "12px 8px" }}>{number(member.longest_streak)} days</td></tr>)}</tbody>
+          <thead><tr style={{ color: "var(--subtext)" }}><th style={{ padding: "10px 8px" }}>Member</th><th style={{ padding: "10px 8px" }}>Current streak</th><th style={{ padding: "10px 8px" }}>Personal best</th><th style={{ padding: "10px 8px" }}>Highest badge</th></tr></thead>
+          <tbody>{totals!.streak_leaderboard!.map((member,index)=><tr key={index} style={{ borderTop: "1px solid var(--border)" }}><td style={{ padding: "12px 8px" }}>{member.display_name || "OrPath reader"}</td><td style={{ padding: "12px 8px", fontWeight: 700 }}>🔥 {number(member.current_streak)} days</td><td style={{ padding: "12px 8px" }}>{number(member.longest_streak)} days</td><td style={{ padding: "12px 8px",fontWeight:700 }}>{stageFor(member.longest_streak) ? `${stageFor(member.longest_streak)!.symbol} ${stageFor(member.longest_streak)!.title}` : "—"}</td></tr>)}</tbody>
         </table></div> : <p style={{ color: "var(--subtext)", fontSize: 12, marginTop: 16 }}>{statsError ? "Leaderboard data is not available until the migration is applied." : "No members have opted in to the public streak leaderboard yet. Their reading progress remains private."}</p>}
       </section>
       <section className="continue-panel" style={{ marginTop: 18 }}>
