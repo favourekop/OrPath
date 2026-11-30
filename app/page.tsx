@@ -52,7 +52,8 @@ export default function HomePage() {
   const [search, setSearch] = useState("");
   const [verseIndex, setVerseIndex] = useState(0);
   const [cmsVerse, setCmsVerse] = useState<{ref:string;text:string;theme:string}|null>(null);
-  const [cmsHighlights, setCmsHighlights] = useState<Array<{id:string;content_type:string;title:string;body:string;scripture_reference:string|null}>>([]);\n  const [seasonalCampaign, setSeasonalCampaign] = useState<{id:string;title:string;body:string;scripture_reference:string|null;payload:Record<string,unknown>}|null>(null);
+  const [cmsHighlights, setCmsHighlights] = useState<Array<{id:string;content_type:string;title:string;body:string;scripture_reference:string|null}>>([]);
+  const [seasonalCampaign, setSeasonalCampaign] = useState<{id:string;title:string;body:string;scripture_reference:string|null;payload:Record<string,unknown>}|null>(null);
   const [saved, setSaved] = useState<string[]>([]);
   const [showSearch, setShowSearch] = useState(false);
   const [showPrayer, setShowPrayer] = useState(false);
