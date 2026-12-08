@@ -312,7 +312,7 @@ export default function HomePage() {
           <div className="breadcrumbs"><span>OrPath</span><span className="crumb-slash">/</span><strong>{tab === "Home" ? "Your daily walk" : tab === "Read" ? "Bible reader" : tab === "Plans" ? "Reading plans" : tab === "Prayer" ? "Prayer journal" : "Saved verses"}</strong></div>
           <div className="top-actions">
             <button className="icon-button" aria-label="Search Scripture" onClick={() => setShowSearch(true)}><Search size={18}/></button>
-            <button className="icon-button" aria-label="Toggle theme" onClick={() => { const nextDark = !dark; window.localStorage.setItem("orpath-theme", nextDark ? "dark" : "light"); setDark(nextDark); }}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button>
+            <button className="icon-button" aria-label="Toggle theme" onClick={() => { const nextDark = !dark; window.localStorage.setItem("orpath-theme", nextDark ? "dark" : "light"); document.documentElement.classList.toggle("dark", nextDark); document.body.classList.toggle("dark", nextDark); window.dispatchEvent(new CustomEvent("orpath-theme-change", { detail: nextDark ? "dark" : "light" })); setDark(nextDark); }}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button>
             <button className="top-avatar" aria-label={signedIn ? `Open ${profileLabel} profile` : "Sign in"} onClick={() => { window.location.href = signedIn ? "/account" : "/auth"; }}>{avatarUrl ? <Image src={avatarUrl} alt="" width={36} height={36} unoptimized style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:"50%"}}/> : profileInitial}</button>
           </div>
         </header>
