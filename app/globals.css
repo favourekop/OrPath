@@ -667,3 +667,101 @@ html.dark body{background:#102119;color:#e8eee8}
 html.dark :where(main,section,article,aside,header,footer,nav,div)[style*="background: white"],html.dark :where(main,section,article,aside,header,footer,nav,div)[style*="background:#fff"]{background-color:var(--panel,#172b23)}
 .theme-global-toggle{position:fixed;right:18px;bottom:18px;z-index:9999;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--white);color:var(--ink);box-shadow:0 6px 22px rgba(0,0,0,.16);display:grid;place-items:center;cursor:pointer}
 .theme-global-toggle:hover{transform:translateY(-1px)}
+
+
+/* Complete route-wide dark mode surfaces. These rules intentionally cover
+   page-owned layouts/cards that still use fixed light palette values. */
+html.dark {
+  color-scheme: dark;
+  background: #102119;
+  color: #e8eee8;
+}
+html.dark body {
+  background: #102119 !important;
+  color: #e8eee8 !important;
+}
+html.dark body :where(
+  .page, .page-shell, .page-container, .page-content, .page-wrapper,
+  .dashboard-page, .library-page, .community-page, .analytics-page,
+  .admin-page, .content-page, .profile-page, .settings-page, .reader-page,
+  .app-page, .main-content, .main-container, .workspace, .content-wrap,
+  .content-wrapper, .page-header, .page-heading, .section-card,
+  .content-card, .stat-card, .metric-card, .dashboard-card, .admin-card,
+  .library-card, .community-card, .analytics-card, .form-card,
+  .table-card, .data-card, .panel, .panel-card, .surface, .surface-card,
+  .modal, .dialog, .drawer, .popover, .dropdown-menu, .empty-state,
+  .filter-bar, .toolbar, .table-wrapper, .list-container
+) {
+  background-color: #172b23 !important;
+  color: #e8eee8 !important;
+  border-color: #2c4437 !important;
+}
+html.dark body :where(
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea, select
+) {
+  background-color: #102119 !important;
+  color: #e8eee8 !important;
+  border-color: #385344 !important;
+}
+html.dark body :where(input, textarea, select)::placeholder {
+  color: #91a397 !important;
+}
+html.dark body :where(
+  p, small, label, .muted, .subtext, .description, .helper-text,
+  .secondary-text, .text-muted, .page-description, .card-description,
+  .stat-label, .field-hint, .breadcrumb
+) {
+  color: #a7b6aa !important;
+}
+html.dark body :where(h1, h2, h3, h4, h5, h6, strong, b, legend) {
+  color: #e8eee8;
+}
+html.dark body :where(
+  table, thead, tbody, tr, th, td, .table, .table-row, .table-header,
+  .list-row, .list-item, .item-row, .setting-row, .admin-row
+) {
+  border-color: #2c4437 !important;
+}
+html.dark body :where(th, .table-header, .table-head) {
+  background-color: #1d3529 !important;
+  color: #dce8dd !important;
+}
+html.dark body :where(
+  .nav-item, .menu-item, .tab, .breadcrumb-item, .pagination button
+) {
+  color: #b6c5b9;
+}
+html.dark body :where(
+  .nav-item.active, .menu-item.active, .tab.active, .tab[aria-selected="true"]
+) {
+  background-color: #294637 !important;
+  color: #f0f7f0 !important;
+}
+html.dark body :where(
+  .icon-button, .secondary-button, .ghost-button, .outline-button,
+  .filter-button, .sort-button
+) {
+  background-color: #1b3025 !important;
+  color: #dce8dd !important;
+  border-color: #385344 !important;
+}
+html.dark body :where(a) {
+  color: #b7d5bd;
+}
+html.dark body :where(hr, .divider, .separator) {
+  border-color: #2c4437 !important;
+  background-color: #2c4437 !important;
+}
+html.dark body :where(
+  .support-page, .support-card, .support-embed, .support-embed iframe
+) {
+  background-color: #102119 !important;
+  color: #e8eee8 !important;
+  border-color: #2c4437 !important;
+}
+html.dark .theme-global-toggle {
+  background: #172b23;
+  color: #e8eee8;
+  border-color: #385344;
+}
