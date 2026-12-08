@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import OfflineSupport from "./components/OfflineSupport";
 import SiteFooterGate from "./components/SiteFooterGate";
+import { ThemeProvider } from "./components/ThemeProvider";
 import { PostHogProvider } from "./providers";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
@@ -46,7 +47,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body>
-        <PostHogProvider>{children}<SiteFooterGate /><OfflineSupport /><Analytics /><SpeedInsights /></PostHogProvider>
+        <ThemeProvider><PostHogProvider>{children}<SiteFooterGate /><OfflineSupport /><Analytics /><SpeedInsights /></PostHogProvider></ThemeProvider>
       </body>
     </html>
   );
