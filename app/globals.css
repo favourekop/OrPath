@@ -659,3 +659,11 @@
 .support-trust svg{flex:0 0 auto;color:#6d8d78;margin-top:1px}
 .support-back{display:inline-block;margin-top:26px;color:#426a54;text-decoration:none;font-size:12px;font-weight:700}
 @media(max-width:520px){.support-page{padding:24px 12px 40px}.support-card{border-radius:18px;padding:14px}.support-embed iframe{height:620px}.support-card-heading h2{font-size:15px}}
+
+
+/* OrPath app-wide theme tokens: every route inherits the selected mode. */
+html.dark{color-scheme:dark;--forest:#143d2f;--forest2:#1b4b3a;--green:#8fb99a;--sage:#243b2f;--paper:#102119;--white:#172b23;--ink:#e8eee8;--muted:#a7b6aa;--line:#2c4437;--gold:#d6b77a;--soft:#1b3025;--shadow:0 18px 55px rgba(0,0,0,.22);background:#102119;color:#e8eee8}
+html.dark body{background:#102119;color:#e8eee8}
+html.dark :where(main,section,article,aside,header,footer,nav,div)[style*="background: white"],html.dark :where(main,section,article,aside,header,footer,nav,div)[style*="background:#fff"]{background-color:var(--panel,#172b23)}
+.theme-global-toggle{position:fixed;right:18px;bottom:18px;z-index:9999;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:var(--white);color:var(--ink);box-shadow:0 6px 22px rgba(0,0,0,.16);display:grid;place-items:center;cursor:pointer}
+.theme-global-toggle:hover{transform:translateY(-1px)}
