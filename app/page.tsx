@@ -170,7 +170,13 @@ export default function HomePage() {
         if (!active) return;
         const allowed = ["devotional", "featured_scripture", "reading_journey", "announcement"];
         const items = (data?.items || []) as Array<{ id: string; content_type: string; title: string; body: string; scripture_reference: string | null; payload?: Record<string, unknown> | null }>;
-        const today = new Date().toISOString().slice(0, 10);\n        const seasonal = items.find(item => {\n          if (item.content_type !== "announcement" || item.payload?.kind !== "seasonal_idea") return false;\n          const starts = typeof item.payload?.start_date === "string" ? item.payload.start_date : "";\n          const ends = typeof item.payload?.end_date === "string" ? item.payload.end_date : "";\n          return (!starts || starts <= today) && (!ends || ends >= today);\n        });
+        const today = new Date().toISOString().slice(0, 10);
+        const seasonal = items.find(item => {
+          if (item.content_type !== "announcement" || item.payload?.kind !== "seasonal_idea") return false;
+          const starts = typeof item.payload?.start_date === "string" ? item.payload.start_date : "";
+          const ends = typeof item.payload?.end_date === "string" ? item.payload.end_date : "";
+          return (!starts || starts <= today) && (!ends || ends >= today);
+        });
         setSeasonalCampaign(seasonal ? { id: seasonal.id, title: seasonal.title, body: seasonal.body, scripture_reference: seasonal.scripture_reference, payload: seasonal.payload || {} } : null);
         setCmsHighlights(items.filter(item => allowed.includes(item.content_type) && item.payload?.kind !== "seasonal_idea" && typeof item.title === "string"));
       })
