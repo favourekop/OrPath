@@ -768,5 +768,5 @@ html.dark .theme-global-toggle {
 
 /* Seasonal Christmas branding: a small hat sits on the upper-right of every OrPath logo mark. */
 .brand-mark{position:relative;isolation:isolate}
-.brand-mark::after{content:"";position:absolute;z-index:5;top:-10px;right:-8px;width:25px;height:21px;background:url('/christmas-hat.png') center/contain no-repeat;transform:rotate(13deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.16))}
+.brand-mark::after{content:"";position:absolute;z-index:5;top:-10px;right:-8px;width:25px;height:21px;background:url('/christmas-hat.webp') center/contain no-repeat;transform:rotate(13deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.16))}
 @media(max-width:480px){.brand-mark::after{width:22px;height:18px;top:-8px;right:-7px}}
