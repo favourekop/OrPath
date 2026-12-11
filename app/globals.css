@@ -767,7 +767,7 @@ html.dark .theme-global-toggle {
   border-color: #385344;
 }
 
-/* Seasonal Christmas branding: a small hat sits on the upper-right of every OrPath logo mark. */
-.brand-mark{position:relative;isolation:isolate}
-.brand-mark::after{content:"";position:absolute;z-index:5;top:-10px;right:-8px;width:25px;height:21px;background:url('/christmas-hat.webp') center/contain no-repeat;transform:rotate(13deg);pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.16))}
-@media(max-width:480px){.brand-mark::after{width:22px;height:18px;top:-8px;right:-7px}}
+/* Christmas-season branding: show the red fabric and white fur trim without clipping. */
+.brand-mark{position:relative!important;overflow:visible!important;isolation:isolate}
+.brand-mark::after{content:""!important;display:block!important;position:absolute!important;z-index:50!important;top:-12px!important;right:-11px!important;width:38px!important;height:31px!important;background:url('/christmas-hat.webp') center/contain no-repeat!important;transform:rotate(13deg);pointer-events:none!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+@media(max-width:480px){.brand-mark::after{width:35px!important;height:29px!important;top:-11px!important;right:-10px!important}}
