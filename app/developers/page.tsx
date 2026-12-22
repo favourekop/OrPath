@@ -1,0 +1,114 @@
+import "./developers.css";
+
+const services = [
+  {
+    number: "01",
+    title: "Scripture API",
+    description: "A unified interface for approved Bible translations, passages, references, and search.",
+    status: "Licensing first",
+  },
+  {
+    number: "02",
+    title: "Content API",
+    description: "Give partner applications access to eligible OrPath devotionals, reading plans, and Scripture journeys.",
+    status: "Planned",
+  },
+  {
+    number: "03",
+    title: "Organization access",
+    description: "Separate organizations, applications, credentials, permissions, and usage records.",
+    status: "Planned",
+  },
+];
+
+const steps = [
+  ["01", "Create an organization", "Register the ministry, publisher, or application team."],
+  ["02", "Register an application", "Create a separate project for each integration."],
+  ["03", "Receive approved access", "Use scoped credentials after identity and licence checks."],
+  ["04", "Integrate and monitor", "Follow the API reference and monitor requests and errors."],
+];
+
+export default function DevelopersPage() {
+  return (
+    <main className="dev-page">
+      <header className="dev-nav">
+        <a className="dev-brand" href="/">
+          <span className="dev-brand-mark">✦</span>
+          <span>orpath<span className="dev-brand-dot">.</span><small>LET THE WORD LEAD</small></span>
+        </a>
+        <nav aria-label="Developer navigation">
+          <a href="#services">Services</a>
+          <a href="#integration">Integration</a>
+          <a href="#status">API status</a>
+        </nav>
+        <a className="dev-nav-cta" href="#integration">Explore the platform <span>↗</span></a>
+      </header>
+
+      <section className="dev-hero">
+        <div className="dev-hero-glow" />
+        <div className="dev-eyebrow"><span /> THE SCRIPTURE TECHNOLOGY PLATFORM</div>
+        <h1>Build with Scripture.<br /><em>Connect with purpose.</em></h1>
+        <p>Reliable, thoughtfully designed Scripture infrastructure for Bible apps, devotional publishers, churches, and Christian developers.</p>
+        <div className="dev-hero-actions">
+          <a className="dev-primary" href="#services">Explore API services <span>↗</span></a>
+          <a className="dev-secondary" href="/openapi/orpath-api-v1.json">View OpenAPI contract</a>
+        </div>
+        <div className="dev-hero-foot">
+          <span><i /> ORPATH API · VERSION 1 FOUNDATION</span>
+          <span>ONE ECOSYSTEM. MANY EXPERIENCES.</span>
+        </div>
+      </section>
+
+      <section className="dev-section" id="services">
+        <div className="dev-section-heading">
+          <div><div className="dev-kicker">BUILT FOR THE ECOSYSTEM</div><h2>One foundation.<br /><em>Many ways to serve.</em></h2></div>
+          <p>OrPath provides a consistent integration layer while keeping content permissions, partner access, and operational controls explicit.</p>
+        </div>
+        <div className="dev-service-grid">
+          {services.map((service) => (
+            <article className="dev-service-card" key={service.number}>
+              <div className="dev-card-top"><span>{service.number}</span><span className="dev-status">{service.status}</span></div>
+              <div className="dev-card-symbol">{service.number === "01" ? "⌘" : service.number === "02" ? "✧" : "◈"}</div>
+              <h3>{service.title}</h3>
+              <p>{service.description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="dev-integration" id="integration">
+        <div>
+          <div className="dev-kicker">A CLEAR PATH TO INTEGRATION</div>
+          <h2>From first request<br /><em>to meaningful impact.</em></h2>
+          <p>Partner access will be issued through a controlled onboarding process. Content availability depends on the relevant provider and translation permissions.</p>
+        </div>
+        <div className="dev-steps">
+          {steps.map(([number, title, description]) => (
+            <div className="dev-step" key={number}>
+              <span>{number}</span><div><h3>{title}</h3><p>{description}</p></div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="dev-status-section" id="status">
+        <div className="dev-status-panel">
+          <div><div className="dev-kicker">PLATFORM FOUNDATION</div><h2>Built with care.<br /><em>Opened responsibly.</em></h2><p>The initial versioned API foundation is being established. Scripture distribution, partner credentials, and commercial access will remain disabled until licensing and security controls are in place.</p></div>
+          <div className="dev-status-list">
+            <div><span>API discovery</span><b className="dev-live">Foundation route</b></div>
+            <div><span>Health endpoint</span><b className="dev-live">Foundation route</b></div>
+            <div><span>Scripture delivery</span><b>Pending licence review</b></div>
+            <div><span>Organization access</span><b>In development</b></div>
+            <div><span>Usage and billing</span><b>Planned</b></div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="dev-footer">
+        <a className="dev-brand" href="/"><span className="dev-brand-mark">✦</span><span>orpath<span className="dev-brand-dot">.</span><small>LET THE WORD LEAD</small></span></a>
+        <span>Scripture. Connected. Everywhere.</span>
+        <span>© {new Date().getFullYear()} OrPath</span>
+      </footer>
+    </main>
+  );
+}
