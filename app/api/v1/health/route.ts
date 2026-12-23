@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
+import { isApiDatabaseConfigured } from "@/lib/orpath-api/supabase-admin";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
+  const databaseConfigured = isApiDatabaseConfigured();
   return NextResponse.json(
     {
       service: "OrPath API",
@@ -12,14 +14,10 @@ export async function GET() {
       checks: {
         apiProcess: "ok",
         scriptureProvider: "not_checked",
-        database: "not_configured",
-        organizationAuthentication: "not_configured",
+        database: databaseConfigured ? "configured_not_checked" : "not_configured",
+        organizationAuthentication: databaseConfigured ? "configured_not_checked" : "not_configured",
       },
     },
-    {
-      headers: {
-        "Cache-Control": "no-store",
-      },
-    }
+    { headers: { "Cache-Control": "no-store" } }
   );
 }
