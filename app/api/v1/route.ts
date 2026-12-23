@@ -16,8 +16,8 @@ export async function GET() {
       },
       capabilities: {
         scriptureDelivery: "restricted_pending_provider_licensing",
-        organizationAccess: "not_yet_enabled",
-        apiKeyManagement: "not_yet_enabled",
+        organizationAccess: "server_routes_implemented_database_setup_required",
+        apiKeyManagement: "server_routes_implemented_database_setup_required",
         usageAnalytics: "not_yet_enabled",
       },
     },
