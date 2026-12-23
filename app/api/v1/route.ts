@@ -15,10 +15,10 @@ export async function GET() {
         developerPortal: "/developers",
       },
       capabilities: {
-        scriptureDelivery: "restricted_pending_provider_licensing",
+        scriptureDelivery: "routes_implemented_disabled_pending_provider_licensing_and_entitlement",
         organizationAccess: "server_routes_implemented_database_setup_required",
         apiKeyManagement: "server_routes_implemented_database_setup_required",
-        usageAnalytics: "not_yet_enabled",
+        usageAnalytics: "request_events_recorded_sampled_admin_reporting_not_complete",
       },
     },
     {
