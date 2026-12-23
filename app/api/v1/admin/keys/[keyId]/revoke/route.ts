@@ -5,8 +5,7 @@ export async function POST(request:NextRequest,context:{params:Promise<{keyId:st
  const token=request.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
  if(!token)return NextResponse.json({error:{message:"Super Admin session required."}},{status:401});
  const user=await getAuthenticatedUser(token);
- const allowed=(process.env.ORPATH_SUPER_ADMIN_USER_IDS||"").split(",").map(v=>v.trim()).filter(Boolean);
- if(!user||!allowed.includes(user.id))return NextResponse.json({error:{message:"OrPath Super Admin access is required."}},{status:403});
+ if(!isOrPathSuperAdmin(user))return NextResponse.json({error:{message:"OrPath Super Admin access is required."}},{status:403});
  if(!isApiDatabaseConfigured())return NextResponse.json({error:{message:"Database is not configured."}},{status:503});
  const {keyId}=await context.params;
  try{
