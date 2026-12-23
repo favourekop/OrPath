@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import BibleReader from "./components/BibleReader";
+import BibleReader from "../components/BibleReader";
 import {
   ArrowDown, ArrowLeft, ArrowRight, AudioLines, BookMarked, BookOpen,
   Bookmark, Check, ChevronDown, CircleHelp, Compass, Copy, Flame, Headphones,
