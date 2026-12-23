@@ -55,16 +55,21 @@ export async function POST(request: NextRequest) {
       body: JSON.stringify([{ name, slug, organization_type: organizationType, created_by: user.id }]),
     });
     const organization = created[0];
-    await supabaseAdmin("api_organization_members", {
-      method: "POST",
-      headers: { Prefer: "return=minimal" },
-      body: JSON.stringify([{ organization_id: organization.id, user_id: user.id, role: "owner" }]),
-    });
+    try {
+      await supabaseAdmin("api_organization_members", {
+        method: "POST",
+        headers: { Prefer: "return=minimal" },
+        body: JSON.stringify([{ organization_id: organization.id, user_id: user.id, role: "owner" }]),
+      });
+    } catch (error) {
+      await supabaseAdmin(`api_organizations?id=eq.${encodeURIComponent(organization.id)}`, { method: "DELETE" }).catch(() => undefined);
+      throw error;
+    }
     await supabaseAdmin("api_audit_logs", {
       method: "POST",
       headers: { Prefer: "return=minimal" },
       body: JSON.stringify([{ organization_id: organization.id, actor_user_id: user.id, action: "organization.created", resource_type: "organization", resource_id: organization.id }]),
-    });
+    }).catch(() => undefined);
     return NextResponse.json({ data: { ...organization, role: "owner" } }, { status: 201, headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
