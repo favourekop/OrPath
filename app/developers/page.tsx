@@ -22,7 +22,7 @@ const services = [
 ];
 
 const steps = [
-  ["01", "Create an organization", "Register the ministry, publisher, or application team."],
+  ["01", "Create an organization", "Register your ministry, software company, publisher, or application team."],
   ["02", "Register an application", "Create a separate project for each integration."],
   ["03", "Receive approved access", "Use scoped credentials after identity and licence checks."],
   ["04", "Integrate and monitor", "Follow the API reference and monitor requests and errors."],
@@ -42,14 +42,14 @@ export default function DevelopersPage() {
           <a href="#status">API status</a>
           <a href="/developers/docs">Documentation</a>
         </nav>
-        <a className="dev-nav-cta" href="/developers/portal">Partner portal <span>↗</span></a>
+        <div className="dev-nav-actions"><a className="dev-bible-cta" href="https://or-path.vercel.app" target="_blank" rel="noreferrer">Open Bible App ↗</a><a className="dev-nav-cta" href="/developers/portal">Partner portal <span>↗</span></a></div>
       </header>
 
       <section className="dev-hero">
         <div className="dev-hero-glow" />
         <div className="dev-eyebrow"><span /> THE SCRIPTURE TECHNOLOGY PLATFORM</div>
         <h1>Build with Scripture.<br /><em>Connect with purpose.</em></h1>
-        <p>Reliable, thoughtfully designed Scripture infrastructure for Bible apps, devotional publishers, churches, and Christian developers.</p>
+        <p>Reliable Scripture infrastructure for Bible apps, devotional publishers, churches, worship presentation tools, and gospel broadcasting software — including integrations for platforms such as EasyWorship and ProPresenter.</p>
         <div className="dev-hero-actions">
           <a className="dev-primary" href="#services">Explore API services <span>↗</span></a>
           <a className="dev-secondary" href="/openapi/orpath-api-v1.json">View OpenAPI contract</a>
@@ -81,7 +81,7 @@ export default function DevelopersPage() {
         <div>
           <div className="dev-kicker">A CLEAR PATH TO INTEGRATION</div>
           <h2>From first request<br /><em>to meaningful impact.</em></h2>
-          <p>Partner access will be issued through a controlled onboarding process. Content availability depends on the relevant provider and translation permissions.</p>
+          <p>OrPath is free to use as a Bible app. API access is a separate partner service; availability, pricing and permissions depend on integration purpose, provider licensing and the access plan approved by OrPath.</p>
         </div>
         <div className="dev-steps">
           {steps.map(([number, title, description]) => (
