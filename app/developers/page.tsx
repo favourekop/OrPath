@@ -33,7 +33,7 @@ export default function DevelopersPage() {
     <main className="dev-page">
       <header className="dev-nav">
         <a className="dev-brand" href="/">
-          <span className="dev-brand-mark">✦</span>
+          <span className="dev-brand-mark"><img src="/icon.svg" alt="OrPath logo"/></span>
           <span>orpath<span className="dev-brand-dot">.</span><small>LET THE WORD LEAD</small></span>
         </a>
         <nav aria-label="Developer navigation">
@@ -110,7 +110,7 @@ export default function DevelopersPage() {
       </section>
 
       <footer className="dev-footer">
-        <a className="dev-brand" href="/"><span className="dev-brand-mark">✦</span><span>orpath<span className="dev-brand-dot">.</span><small>LET THE WORD LEAD</small></span></a>
+        <a className="dev-brand" href="/"><span className="dev-brand-mark"><img src="/icon.svg" alt="OrPath logo"/></span><span>orpath<span className="dev-brand-dot">.</span><small>LET THE WORD LEAD</small></span></a>
         <span>Scripture. Connected. Everywhere.</span>
         <a href="/developers/portal">Partner workspace ↗</a>
         <span>© {new Date().getFullYear()} OrPath</span>
