@@ -31,6 +31,7 @@ export async function PATCH(request:NextRequest,context:{params:Promise<{applica
    method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},
    body:JSON.stringify(translationCodes.map((code:string)=>({application_id:applicationId,translation_code:code,access_tier:planCode,status:"active",granted_by:user.id,granted_at:new Date().toISOString()})))
   });
+  await supabaseAdmin(`api_feature_entitlements?application_id=eq.${encodeURIComponent(applicationId)}`,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({status:"revoked"})});
   if(featureCodes.length)await supabaseAdmin("api_feature_entitlements?on_conflict=application_id,feature_code",{
    method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},
    body:JSON.stringify(featureCodes.map((code:string)=>({application_id:applicationId,feature_code:code,status:"active",granted_by:user.id,granted_at:new Date().toISOString()})))
