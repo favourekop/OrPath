@@ -39,7 +39,8 @@ export default function DevelopersPage() {
         <nav aria-label="Developer navigation">
           <a href="#services">Services</a>
           <a href="#integration">Integration</a>
-          <a href="#status">API status</a>\n          <a href="/developers/docs">Documentation</a>
+          <a href="#status">API status</a>
+          <a href="/developers/docs">Documentation</a>
         </nav>
         <a className="dev-nav-cta" href="/developers/portal">Partner portal <span>↗</span></a>
       </header>
@@ -91,7 +92,9 @@ export default function DevelopersPage() {
         </div>
       </section>
 
-      <section className="dev-status-section" id="access"><div className="dev-status-panel"><div><div className="dev-kicker">SIMPLE, CONTROLLED ACCESS</div><h2>Start with one.<br /><em>Unlock more as you grow.</em></h2><p>Base API access includes one Bible translation. Additional translations and other API capabilities are premium, assigned and governed by OrPath Super Admin. Commercial prices will be announced after the subscription model is finalised.</p></div><div className="dev-status-list"><div><span>Base entitlement</span><b className="dev-live">One Bible translation</b></div><div><span>Additional translations</span><b>Premium</b></div><div><span>Other API capabilities</span><b>Premium access</b></div><div><span>Partner approvals & billing</span><b>OrPath Super Admin</b></div></div></div></section>\n\n      <section className="dev-status-section" id="status">
+      <section className="dev-status-section" id="access"><div className="dev-status-panel"><div><div className="dev-kicker">SIMPLE, CONTROLLED ACCESS</div><h2>Start with one.<br /><em>Unlock more as you grow.</em></h2><p>Base API access includes one Bible translation. Additional translations and other API capabilities are premium, assigned and governed by OrPath Super Admin. Commercial prices will be announced after the subscription model is finalised.</p></div><div className="dev-status-list"><div><span>Base entitlement</span><b className="dev-live">One Bible translation</b></div><div><span>Additional translations</span><b>Premium</b></div><div><span>Other API capabilities</span><b>Premium access</b></div><div><span>Partner approvals & billing</span><b>OrPath Super Admin</b></div></div></div></section>
+
+      <section className="dev-status-section" id="status">
         <div className="dev-status-panel">
           <div><div className="dev-kicker">PLATFORM FOUNDATION</div><h2>Built with care.<br /><em>Opened responsibly.</em></h2><p>Organization, application, and credential-management foundations are being implemented in a preview branch. Database setup and security verification are still required. Scripture distribution and commercial access remain disabled until provider licensing and operational controls are approved.</p></div>
           <div className="dev-status-list">
@@ -108,7 +111,8 @@ export default function DevelopersPage() {
 
       <footer className="dev-footer">
         <a className="dev-brand" href="/"><span className="dev-brand-mark">✦</span><span>orpath<span className="dev-brand-dot">.</span><small>LET THE WORD LEAD</small></span></a>
-        <span>Scripture. Connected. Everywhere.</span>\n        <a href="/developers/portal">Partner workspace ↗</a>
+        <span>Scripture. Connected. Everywhere.</span>
+        <a href="/developers/portal">Partner workspace ↗</a>
         <span>© {new Date().getFullYear()} OrPath</span>
       </footer>
     </main>
