@@ -87,7 +87,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ ap
         resource_id: key.id,
         metadata: { label, scopes },
       }]),
-    });
+    }).catch(() => undefined);
     return NextResponse.json({
       data: { ...key, secret, warning: "Copy this key now. It will not be shown again." },
     }, { status: 201, headers: { "Cache-Control": "no-store" } });
