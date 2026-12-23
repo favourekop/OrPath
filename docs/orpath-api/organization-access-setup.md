@@ -6,7 +6,8 @@ Configure these in Vercel project environment settings only:
 - NEXT_PUBLIC_SUPABASE_URL
 - SUPABASE_ANON_KEY (server-side sign-in; the public anon key is safe to use server-side)
 - SUPABASE_SERVICE_ROLE_KEY (server-only; never expose in a browser or public repository)
-- ORPATH_SUPER_ADMIN_USER_IDS (comma-separated Supabase Auth user UUIDs authorised as OrPath Super Admin)\n- ORPATH_PARTNER_SCRIPTURE_ENABLED=false by default; only set true after written provider licensing approval
+- ORPATH_SUPER_ADMIN_USER_IDS (comma-separated Supabase Auth user UUIDs authorised as OrPath Super Admin)
+- ORPATH_PARTNER_SCRIPTURE_ENABLED=false by default; only set true after written provider licensing approval
 
 Do not use emails as the Super Admin allowlist. Resolve and verify the actual Supabase Auth user UUIDs. Keep the allowlist empty until the correct owner account is confirmed.
 
