@@ -1,45 +1,51 @@
-# OrPath API — organization access foundation
+# OrPath API — partner and Super Admin setup
 
-## Server environment
+## Environment
 
-Configure only in Vercel project environment settings:
+Configure these in Vercel project environment settings only:
 - NEXT_PUBLIC_SUPABASE_URL
-- SUPABASE_SERVICE_ROLE_KEY
+- SUPABASE_ANON_KEY (server-side sign-in; the public anon key is safe to use server-side)
+- SUPABASE_SERVICE_ROLE_KEY (server-only; never expose in a browser or public repository)
+- ORPATH_SUPER_ADMIN_USER_IDS (comma-separated Supabase Auth user UUIDs authorised as OrPath Super Admin)
 
-Never expose the service-role key in browser code, public files, client bundles, screenshots, or logs. Do not use the service-role key as a browser authentication token.
+Do not use emails as the Super Admin allowlist. Resolve and verify the actual Supabase Auth user UUIDs. Keep the allowlist empty until the correct owner account is confirmed.
 
-## Database migrations
+## Migrations
 
-Review and apply both migrations to a non-production Supabase environment first:
+Review and apply to a non-production Supabase project first, in order:
 
 1. supabase/migrations/202612230001_orpath_api_foundation.sql
 2. supabase/migrations/202612230002_fix_organization_rls_helpers.sql
+3. supabase/migrations/202612230003_orpath_api_entitlements.sql
 
-They create isolated organization, membership, application, API-key, usage and audit tables; enable RLS; and install non-recursive organization membership helpers. Do not apply to production before staging validation and backup.
+Back up the database and validate policies before production application.
 
-## Implemented server routes
+## Storefront and portals
 
-- GET/POST /api/v1/organizations
-- GET/POST /api/v1/organizations/{organizationId}/applications
-- GET/POST /api/v1/applications/{applicationId}/keys
-- POST /api/v1/applications/{applicationId}/keys/{keyId}/revoke
-- GET /api/v1/partner/status
+- / — public OrPath ecosystem storefront
+- /bible — existing OrPath Bible app experience (preserved from the former homepage)
+- /developers — public OrPath API information
+- /developers/portal — partner developer workspace
+- /admin — OrPath Super Admin console
+- /developers/docs — API documentation
 
-Developer management routes require a valid Supabase user access token in the Authorization bearer header. Partner status requires an active OrPath application key with the scripture:read scope.
+## Partner onboarding
 
-## Key lifecycle
+Partners sign in through Supabase Auth, create an organisation, and register applications. New organisations and applications are pending by default. Only the OrPath Super Admin can activate or suspend either. API keys can only be issued when both organisation and application are active.
 
-- Secrets use 256 bits of cryptographic randomness.
-- Only SHA-256 hashes and a short lookup prefix are stored.
-- The raw secret is returned once.
-- Key listing never returns the raw secret.
-- Revoked and expired keys are rejected by partner authentication.
-- Applications default to pending and cannot issue keys until an administrator activates them.
+## Commercial entitlement model
 
-## Current limitations
+- Base access includes one Bible translation.
+- Additional translations are premium.
+- Other API features are premium unless explicitly included by OrPath.
+- Translation and feature entitlements are assigned by OrPath Super Admin.
+- Price amounts and billing intervals remain unset until OrPath approves commercial pricing.
+- A subscription or entitlement schema exists; automatic payment collection and content delivery enforcement are not yet complete.
 
-- Developer sign-in UI and self-service organization onboarding UI are not yet connected.
-- Admin application approval UI is not yet implemented.
-- Rate limiting, full usage metering, billing, and operational alerts are not yet implemented.
-- Partner status verifies credentials but does not yet serve Bible content.
-- Scripture distribution remains disabled pending written provider and translation licensing approval.
+## Super Admin governance
+
+The /admin console uses Supabase Auth sign-in and verifies the authenticated user UUID against ORPATH_SUPER_ADMIN_USER_IDS on every privileged server request. Partner accounts cannot access the administration endpoints. The service-role key is never sent to the browser.
+
+## Current implementation boundaries
+
+The API currently has organization, application, API-key lifecycle and partner credential verification foundations. The portal pages are connected to these routes but require the environment and migrations above. Scripture delivery, translation selection enforcement at content endpoints, billing automation, usage metering, alerting and complete entitlement management remain subsequent implementation work. No Bible translation should be distributed to partners until the relevant licence and provider terms are confirmed in writing.
