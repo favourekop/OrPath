@@ -22,7 +22,7 @@ export async function authenticateOrPathApiKey(authorization: string | null, req
     `api_keys?key_hash=eq.${hash}&select=id,application_id,status,scopes,expires_at,application:api_applications(organization_id,status)&limit=1`
   );
   const key = rows[0];
-  if (!key || key.status !== "active" || key.application?.status !== "active") return null;
+  if (!key || key.status !== "active" || !key.application || key.application.status !== "active") return null;
   if (key.expires_at && new Date(key.expires_at).getTime() <= Date.now()) return null;
   if (!key.scopes.includes(requiredScope)) return null;
   const organizations = await supabaseAdmin<Organization[]>(
