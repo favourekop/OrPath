@@ -6,8 +6,7 @@ async function adminUser(request:NextRequest){
  const token=request.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
  if(!token)return null;
  const user=await getAuthenticatedUser(token);if(!user)return null;
- const allowed=(process.env.ORPATH_SUPER_ADMIN_USER_IDS||"").split(",").map(v=>v.trim()).filter(Boolean);
- return allowed.includes(user.id)?user:null;
+ return isOrPathSuperAdmin(user)?user:null;
 }
 export async function GET(request:NextRequest){
  try{
