@@ -61,7 +61,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ or
       method: "POST",
       headers: { Prefer: "return=minimal" },
       body: JSON.stringify([{ organization_id: organizationId, actor_user_id: user.id, action: "application.created", resource_type: "application", resource_id: application.id, metadata: { environment } }]),
-    });
+    }).catch(() => undefined);
     return NextResponse.json({ data: application }, { status: 201, headers: { "Cache-Control": "no-store" } });
   } catch {
     return fail("Unable to create the application right now.", 503);
