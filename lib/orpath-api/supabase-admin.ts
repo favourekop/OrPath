@@ -23,8 +23,9 @@ export async function supabaseAdmin<T>(path: string, init: RequestInit = {}): Pr
     const detail = await response.text().catch(() => "");
     throw new Error(`Database request failed (${response.status}): ${detail.slice(0, 240)}`);
   }
-  if (response.status === 204) return undefined as T;
-  return response.json() as Promise<T>;
+  const payload = await response.text();
+  if (!payload) return undefined as T;
+  return JSON.parse(payload) as T;
 }
 
 export async function getAuthenticatedUser(accessToken: string) {
