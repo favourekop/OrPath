@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "OrPath — Let the Word Lead",
-  description: "A thoughtful home for Scripture, daily devotionals, prayer, and spiritual growth.",
+  title: "OrPath — Let the Word Lead | Bible & API Ecosystem",
+  description: "Explore OrPath Bible and OrPath API — a connected Scripture ecosystem for readers, publishers, ministries and developers.",
   applicationName: "OrPath",
   appleWebApp: { capable: true, statusBarStyle: "default", title: "OrPath" },
 };
