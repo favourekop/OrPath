@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "OrPath — Let the Word Lead | Bible & API Ecosystem",
-  description: "Explore OrPath Bible and OrPath API — a connected Scripture ecosystem for readers, publishers, ministries and developers.",
+  description: "OrPath is a free Bible app and a partner API platform for Bible apps, devotionals, churches, worship presentation and gospel broadcasting software.",
   applicationName: "OrPath",
   appleWebApp: { capable: true, statusBarStyle: "default", title: "OrPath" },
 };
