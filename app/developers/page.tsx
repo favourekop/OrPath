@@ -11,13 +11,13 @@ const services = [
     number: "02",
     title: "Content API",
     description: "Give partner applications access to eligible OrPath devotionals, reading plans, and Scripture journeys.",
-    status: "Planned",
+    status: "Content roadmap",
   },
   {
     number: "03",
     title: "Organization access",
     description: "Separate organizations, applications, credentials, permissions, and usage records.",
-    status: "Planned",
+    status: "Foundation routes added",
   },
 ];
 
@@ -93,12 +93,14 @@ export default function DevelopersPage() {
 
       <section className="dev-status-section" id="status">
         <div className="dev-status-panel">
-          <div><div className="dev-kicker">PLATFORM FOUNDATION</div><h2>Built with care.<br /><em>Opened responsibly.</em></h2><p>The initial versioned API foundation is being established. Scripture distribution, partner credentials, and commercial access will remain disabled until licensing and security controls are in place.</p></div>
+          <div><div className="dev-kicker">PLATFORM FOUNDATION</div><h2>Built with care.<br /><em>Opened responsibly.</em></h2><p>Organization, application, and credential-management foundations are being implemented in a preview branch. Database setup and security verification are still required. Scripture distribution and commercial access remain disabled until provider licensing and operational controls are approved.</p></div>
           <div className="dev-status-list">
             <div><span>API discovery</span><b className="dev-live">Foundation route</b></div>
             <div><span>Health endpoint</span><b className="dev-live">Foundation route</b></div>
             <div><span>Scripture delivery</span><b>Pending licence review</b></div>
-            <div><span>Organization access</span><b>In development</b></div>
+            <div><span>Organization & application routes</span><b>Foundation implemented</b></div>
+            <div><span>API key lifecycle</span><b>Issue, list & revoke routes</b></div>
+            <div><span>Partner key verification</span><b>Diagnostic endpoint added</b></div>
             <div><span>Usage and billing</span><b>Planned</b></div>
           </div>
         </div>
