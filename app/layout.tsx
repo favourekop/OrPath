@@ -23,6 +23,9 @@ export const metadata: Metadata = {
     type: "website",
   },
   appleWebApp: { capable: true, statusBarStyle: "default", title: "OrPath" },
+  other: {
+    "testmybuild-site-verification": "tmb-0pgv3mnx693n",
+  },
 };
 
 export const viewport: Viewport = {
