@@ -9,7 +9,7 @@ export function isApiDatabaseConfigured() {
 
 function config() {
   if (!supabaseUrl || !serviceRoleKey) throw new Error("OrPath API database is not configured.");
-  return { url: supabaseUrl.replace(/\\/$/, ""), key: serviceRoleKey };
+  return { url: supabaseUrl.replace(/\/$/, ""), key: serviceRoleKey };
 }
 
 export async function supabaseAdmin<T>(path: string, init: RequestInit = {}): Promise<T> {
