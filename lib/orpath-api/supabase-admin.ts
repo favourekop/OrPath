@@ -28,6 +28,13 @@ export async function supabaseAdmin<T>(path: string, init: RequestInit = {}): Pr
   return JSON.parse(payload) as T;
 }
 
+export function isOrPathSuperAdmin(user: { id: string; email?: string } | null | undefined) {
+  if (!user) return false;
+  const ids = (process.env.ORPATH_SUPER_ADMIN_USER_IDS || "").split(",").map(value => value.trim()).filter(Boolean);
+  const emails = (process.env.ORPATH_SUPER_ADMIN_EMAILS || "favourekop75@gmail.com").split(",").map(value => value.trim().toLowerCase()).filter(Boolean);
+  return ids.includes(user.id) || Boolean(user.email && emails.includes(user.email.trim().toLowerCase()));
+}
+
 export async function getAuthenticatedUser(accessToken: string) {
   const { url, key } = config();
   const response = await fetch(`${url}/auth/v1/user`, {
