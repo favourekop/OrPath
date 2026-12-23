@@ -4,7 +4,7 @@ import { getAuthenticatedUser, isApiDatabaseConfigured, supabaseAdmin } from "@/
 
 export const dynamic = "force-dynamic";
 
-type Application = { id: string; organization_id: string; status: string };
+type Application = { id: string; organization_id: string; status: string };\ntype Organization = { status: string };
 type Membership = { role: string };
 type ApiKey = { id: string; label: string; key_prefix: string; scopes: string[]; status: string; expires_at: string | null; last_used_at: string | null; created_at: string };
 
