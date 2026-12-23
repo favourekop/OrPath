@@ -4,13 +4,13 @@ const services = [
   {
     number: "01",
     title: "Scripture API",
-    description: "A unified interface for approved Bible translations, passages, references, and search.",
+    description: "A unified interface for approved Bible translations, passages, references, search, and Scripture display data for worship and gospel broadcasting software.",
     status: "Licensing first",
   },
   {
     number: "02",
     title: "Content API",
-    description: "Give partner applications access to eligible OrPath devotionals, reading plans, and Scripture journeys.",
+    description: "Give eligible Bible apps, devotional publishers, churches, worship presentation tools and gospel broadcasters access to approved OrPath content and Scripture integrations.",
     status: "Content roadmap",
   },
   {
