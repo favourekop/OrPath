@@ -6,7 +6,7 @@ Configure these in Vercel project environment settings only:
 - NEXT_PUBLIC_SUPABASE_URL
 - SUPABASE_ANON_KEY (server-side sign-in; the public anon key is safe to use server-side)
 - SUPABASE_SERVICE_ROLE_KEY (server-only; never expose in a browser or public repository)
-- ORPATH_SUPER_ADMIN_USER_IDS (comma-separated Supabase Auth user UUIDs authorised as OrPath Super Admin)
+- ORPATH_SUPER_ADMIN_USER_IDS (comma-separated Supabase Auth user UUIDs authorised as OrPath Super Admin)\n- ORPATH_PARTNER_SCRIPTURE_ENABLED=false by default; only set true after written provider licensing approval
 
 Do not use emails as the Super Admin allowlist. Resolve and verify the actual Supabase Auth user UUIDs. Keep the allowlist empty until the correct owner account is confirmed.
 
@@ -48,4 +48,4 @@ The /admin console uses Supabase Auth sign-in and verifies the authenticated use
 
 ## Current implementation boundaries
 
-The API currently has organization, application, API-key lifecycle and partner credential verification foundations. The portal pages are connected to these routes but require the environment and migrations above. Scripture delivery, translation selection enforcement at content endpoints, billing automation, usage metering, alerting and complete entitlement management remain subsequent implementation work. No Bible translation should be distributed to partners until the relevant licence and provider terms are confirmed in writing.
+The API currently has organisation, application, API-key lifecycle, partner credential verification, entitled translation listing, Scripture chapter and Scripture search route foundations. Partner Scripture endpoints remain disabled until the provider licensing flag is explicitly enabled. The portal pages are connected to these routes but require the environment and migrations above. Scripture delivery, translation selection enforcement at content endpoints, billing automation, usage metering, alerting and complete entitlement management remain subsequent implementation work. The Scripture endpoints check the application’s active translation entitlement and are disabled unless ORPATH_PARTNER_SCRIPTURE_ENABLED=true. No Bible translation should be distributed to partners until the relevant licence and provider terms are confirmed in writing.
