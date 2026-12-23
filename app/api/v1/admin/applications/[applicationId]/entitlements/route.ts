@@ -16,6 +16,7 @@ export async function PATCH(request:NextRequest,context:{params:Promise<{applica
  const translationCodes=Array.isArray(body?.translation_codes)?body.translation_codes.filter((x:unknown)=>typeof x==="string"&&/^[A-Z0-9_-]{2,20}$/.test(x)): [];
  const featureCodes=Array.isArray(body?.feature_codes)?body.feature_codes.filter((x:unknown)=>typeof x==="string"&&/^[a-z0-9:_-]{2,60}$/.test(x)): [];
  if(planCode==="base"&&translationCodes.length>1)return fail("Base access can include only one Bible translation.",400);
+ if(planCode==="base"&&featureCodes.length>0)return fail("Premium API features require the premium plan.",400);
  try{
   const apps=await supabaseAdmin<any[]>(`api_applications?id=eq.${encodeURIComponent(applicationId)}&select=id,organization_id,status&limit=1`);
   if(!apps[0])return fail("Application not found.",404);
