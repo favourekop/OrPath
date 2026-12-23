@@ -3,7 +3,7 @@
   "info": {
     "title": "OrPath API",
     "version": "1.0.0",
-    "description": "OrPath API v1 foundation. Organization, application, and API-key management routes are implemented but require Supabase server configuration and the reviewed database migration. Scripture distribution remains gated by provider licensing."
+    "description": "OrPath personalised API v1: partner organisations, applications, scoped credentials, entitled translation discovery, Scripture chapter retrieval and search. Partner Scripture delivery is disabled by default and requires written provider licensing approval plus ORPATH_PARTNER_SCRIPTURE_ENABLED=true."
   },
   "servers": [
     {
@@ -342,6 +342,132 @@
           },
           "503": {
             "description": "Authentication service unavailable"
+          }
+        }
+      }
+    },
+    "/scripture/translations": {
+      "get": {
+        "summary": "List translations explicitly entitled to the authenticated partner application",
+        "security": [
+          {
+            "partnerApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Active translation entitlements"
+          },
+          "401": {
+            "description": "Valid scripture:read key required"
+          },
+          "503": {
+            "description": "Partner Scripture delivery is disabled or not configured"
+          }
+        }
+      }
+    },
+    "/scripture/chapter": {
+      "get": {
+        "summary": "Retrieve an entitled Scripture chapter",
+        "security": [
+          {
+            "partnerApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "translation",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "KJV"
+            }
+          },
+          {
+            "name": "chapterId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "GEN.1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scripture chapter"
+          },
+          "400": {
+            "description": "Invalid translation or chapter reference"
+          },
+          "401": {
+            "description": "Partner key required"
+          },
+          "403": {
+            "description": "Translation not entitled"
+          },
+          "503": {
+            "description": "Partner Scripture delivery disabled"
+          }
+        }
+      }
+    },
+    "/scripture/search": {
+      "get": {
+        "summary": "Search Scripture in an entitled translation",
+        "security": [
+          {
+            "partnerApiKey": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "translation",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "KJV"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 160
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Scripture search results"
+          },
+          "400": {
+            "description": "Invalid search request"
+          },
+          "401": {
+            "description": "Partner key required"
+          },
+          "403": {
+            "description": "Translation not entitled"
+          },
+          "503": {
+            "description": "Partner Scripture delivery disabled"
           }
         }
       }
