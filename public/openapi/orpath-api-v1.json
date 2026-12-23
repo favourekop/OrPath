@@ -323,6 +323,28 @@
           }
         }
       }
+    },
+    "/partner/status": {
+      "get": {
+        "summary": "Verify a partner API key",
+        "description": "Diagnostic endpoint for an active application API key with the scripture:read scope. Does not return Scripture content.",
+        "security": [
+          {
+            "partnerApiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Partner credential verified"
+          },
+          "401": {
+            "description": "Missing, invalid, revoked, expired, or insufficiently scoped key"
+          },
+          "503": {
+            "description": "Authentication service unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -332,6 +354,12 @@
         "scheme": "bearer",
         "bearerFormat": "Supabase access token",
         "description": "Developer portal session token."
+      },
+      "partnerApiKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "OrPath API key",
+        "description": "Application API key created in the OrPath developer portal."
       }
     },
     "schemas": {
