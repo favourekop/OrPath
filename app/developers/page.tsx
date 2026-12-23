@@ -49,7 +49,7 @@ export default function DevelopersPage() {
         <div className="dev-hero-glow" />
         <div className="dev-eyebrow"><span /> THE SCRIPTURE TECHNOLOGY PLATFORM</div>
         <h1>Build with Scripture.<br /><em>Connect with purpose.</em></h1>
-        <p>Reliable Scripture infrastructure for Bible apps, devotional publishers, churches, worship presentation tools, and gospel broadcasting software — including integrations for platforms such as EasyWorship and ProPresenter.</p>
+        <p>Reliable Scripture infrastructure for Bible apps, devotional publishers, churches, worship presentation tools, and gospel broadcasting software — including future integrations for platforms such as EasyWorship and Plumux Studio.</p>
         <div className="dev-hero-actions">
           <a className="dev-primary" href="#services">Explore API services <span>↗</span></a>
           <a className="dev-secondary" href="/openapi/orpath-api-v1.json">View OpenAPI contract</a>
