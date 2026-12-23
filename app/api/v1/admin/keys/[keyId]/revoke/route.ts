@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAuthenticatedUser, isApiDatabaseConfigured, supabaseAdmin } from "@/lib/orpath-api/supabase-admin";
+import { getAuthenticatedUser, isApiDatabaseConfigured, isOrPathSuperAdmin, supabaseAdmin } from "@/lib/orpath-api/supabase-admin";
 export const dynamic="force-dynamic";
 export async function POST(request:NextRequest,context:{params:Promise<{keyId:string}>}){
  const token=request.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
