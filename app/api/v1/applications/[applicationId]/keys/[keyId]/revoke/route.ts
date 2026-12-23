@@ -44,7 +44,7 @@ export async function POST(request: NextRequest, context: { params: Promise<{ ap
       method: "POST",
       headers: { Prefer: "return=minimal" },
       body: JSON.stringify([{ organization_id: apps[0].organization_id, actor_user_id: user.id, action: "api_key.revoked", resource_type: "api_key", resource_id: keyId }]),
-    });
+    }).catch(() => undefined);
     return NextResponse.json({ data: { id: keyId, status: "revoked" } }, { headers: { "Cache-Control": "no-store" } });
   } catch {
     return fail("Unable to revoke the API key right now.", 503);
