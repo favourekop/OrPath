@@ -3,7 +3,7 @@
   "info": {
     "title": "OrPath API",
     "version": "1.0.0",
-    "description": "Initial foundation contract for OrPath's Scripture and spiritual-growth platform. Scripture delivery and organization endpoints will be published only after provider licensing, authentication, and access controls are verified."
+    "description": "OrPath API v1 foundation. Organization, application, and API-key management routes are implemented but require Supabase server configuration and the reviewed database migration. Scripture distribution remains gated by provider licensing."
   },
   "servers": [
     {
@@ -23,14 +23,31 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["name", "version", "status", "capabilities"],
+                  "required": [
+                    "name",
+                    "version",
+                    "status",
+                    "capabilities"
+                  ],
                   "properties": {
-                    "name": { "type": "string" },
-                    "version": { "type": "string" },
-                    "description": { "type": "string" },
-                    "status": { "type": "string" },
-                    "links": { "type": "object" },
-                    "capabilities": { "type": "object" }
+                    "name": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "links": {
+                      "type": "object"
+                    },
+                    "capabilities": {
+                      "type": "object"
+                    }
                   }
                 }
               }
@@ -50,16 +67,365 @@
               "application/json": {
                 "schema": {
                   "type": "object",
-                  "required": ["service", "version", "status", "timestamp", "checks"],
+                  "required": [
+                    "service",
+                    "version",
+                    "status",
+                    "timestamp",
+                    "checks"
+                  ],
                   "properties": {
-                    "service": { "type": "string" },
-                    "version": { "type": "string" },
-                    "status": { "const": "ok" },
-                    "timestamp": { "type": "string", "format": "date-time" },
-                    "checks": { "type": "object" }
+                    "service": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "const": "ok"
+                    },
+                    "timestamp": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "checks": {
+                      "type": "object"
+                    }
                   }
                 }
               }
+            }
+          }
+        }
+      }
+    },
+    "/organizations": {
+      "get": {
+        "summary": "List organizations for the signed-in developer",
+        "security": [
+          {
+            "developerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Organizations and membership roles"
+          },
+          "401": {
+            "description": "Developer session required"
+          },
+          "503": {
+            "description": "Database is not configured"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a partner organization",
+        "security": [
+          {
+            "developerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrganizationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Organization created; creator becomes owner"
+          },
+          "400": {
+            "description": "Invalid organization details"
+          },
+          "409": {
+            "description": "Slug already exists"
+          },
+          "503": {
+            "description": "Database is not configured"
+          }
+        }
+      }
+    },
+    "/organizations/{organizationId}/applications": {
+      "parameters": [
+        {
+          "name": "organizationId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "summary": "List applications in an organization",
+        "security": [
+          {
+            "developerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Organization applications"
+          },
+          "401": {
+            "description": "Owner or administrator session required"
+          }
+        }
+      },
+      "post": {
+        "summary": "Register an application",
+        "security": [
+          {
+            "developerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplicationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Application created with pending status"
+          },
+          "400": {
+            "description": "Invalid application details"
+          },
+          "401": {
+            "description": "Owner or administrator session required"
+          }
+        }
+      }
+    },
+    "/applications/{applicationId}/keys": {
+      "parameters": [
+        {
+          "name": "applicationId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "summary": "List application API keys without revealing secrets",
+        "security": [
+          {
+            "developerSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Key metadata"
+          },
+          "401": {
+            "description": "Developer session required"
+          },
+          "403": {
+            "description": "Insufficient organization role"
+          },
+          "409": {
+            "description": "Application is not active"
+          }
+        }
+      },
+      "post": {
+        "summary": "Issue an API key (secret shown once)",
+        "security": [
+          {
+            "developerSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApiKeyInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "API key created; copy the secret immediately"
+          },
+          "400": {
+            "description": "Invalid label or scopes"
+          },
+          "403": {
+            "description": "Insufficient organization role"
+          },
+          "409": {
+            "description": "Application is not active"
+          },
+          "503": {
+            "description": "Database is not configured"
+          }
+        }
+      }
+    },
+    "/applications/{applicationId}/keys/{keyId}/revoke": {
+      "post": {
+        "summary": "Revoke an application API key",
+        "security": [
+          {
+            "developerSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "applicationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "keyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Key revoked"
+          },
+          "401": {
+            "description": "Developer session required"
+          },
+          "403": {
+            "description": "Insufficient organization role"
+          },
+          "404": {
+            "description": "Key not found"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "developerSession": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "Supabase access token",
+        "description": "Developer portal session token."
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "OrganizationInput": {
+        "type": "object",
+        "required": [
+          "name",
+          "slug"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "slug": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "organization_type": {
+            "type": "string",
+            "enum": [
+              "publisher",
+              "church",
+              "ministry",
+              "developer",
+              "education",
+              "other"
+            ]
+          }
+        }
+      },
+      "ApplicationInput": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 120
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "development",
+              "staging",
+              "production"
+            ]
+          },
+          "website_url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      },
+      "ApiKeyInput": {
+        "type": "object",
+        "required": [
+          "label"
+        ],
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "scripture:read",
+                "content:read",
+                "usage:read"
+              ]
             }
           }
         }
