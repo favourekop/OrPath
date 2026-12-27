@@ -14,7 +14,7 @@ export async function PATCH(request:NextRequest,context:{params:Promise<{resourc
  const permitted=resource==="applications"?["pending","active","suspended","archived"]:["pending","active","suspended","closed"];
  if(!permitted.includes(body?.status))return NextResponse.json({error:{message:"Invalid status."}},{status:400});
  try{
-  const rows=await supabaseAdmin<any[]>(`${table}?id=eq.${encodeURIComponent(id)}&select=id,status`,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status:body.status})});
+  const rows=await supabaseAdmin<{id:string;status:string}[]>(`${table}?id=eq.${encodeURIComponent(id)}&select=id,status`,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({status:body.status})});
   if(!rows[0])return NextResponse.json({error:{message:"Record not found."}},{status:404});
   await supabaseAdmin("api_audit_logs",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify([{actor_user_id:user.id,action:`${resource}.status_changed`,resource_type:resource,resource_id:id,metadata:{status:body.status}}])}).catch(()=>undefined);
   return NextResponse.json({data:rows[0]},{headers:{"Cache-Control":"no-store"}});
