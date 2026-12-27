@@ -11,7 +11,7 @@ function fail(message: string, status: number) {
 }
 
 async function authorize(request: NextRequest, organizationId: string) {
-  const token = request.headers.get("authorization")?.match(/^Bearer\\s+(.+)$/i)?.[1];
+  const token = request.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
   if (!token) return null;
   const user = await getAuthenticatedUser(token);
   if (!user) return null;
