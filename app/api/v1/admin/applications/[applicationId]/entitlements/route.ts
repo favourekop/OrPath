@@ -9,7 +9,7 @@ export async function PATCH(request:NextRequest,context:{params:Promise<{applica
  const token=request.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
  if(!token)return fail("OrPath Super Admin session required.",401);
  const user=await getAuthenticatedUser(token);
- if(!isOrPathSuperAdmin(user))return fail("OrPath Super Admin access is required.",403);
+ if(!user||!isOrPathSuperAdmin(user))return fail("OrPath Super Admin access is required.",403);
  if(!isApiDatabaseConfigured())return fail("Database is not configured.",503);
  const {applicationId}=await context.params;
  const body=await request.json().catch(()=>null);
