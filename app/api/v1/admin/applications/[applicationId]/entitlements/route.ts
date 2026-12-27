@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAuthenticatedUser, isApiDatabaseConfigured, isOrPathSuperAdmin, supabaseAdmin } from "@/lib/orpath-api/supabase-admin";
 export const dynamic = "force-dynamic";
+type ApplicationRow={id:string;organization_id:string;status:string};
+type OrganizationRow={status:string};
+type TranslationRow={id:string;translation_code:string};
 const fail=(message:string,status:number)=>NextResponse.json({error:{message}},{status,headers:{"Cache-Control":"no-store"}});
 export async function PATCH(request:NextRequest,context:{params:Promise<{applicationId:string}>}){
  const token=request.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
@@ -18,15 +21,15 @@ export async function PATCH(request:NextRequest,context:{params:Promise<{applica
  if(planCode==="base"&&subscriptionStatus==="active"&&translationCodes.length!==1)return fail("An active base subscription must have exactly one assigned Bible translation.",400);
  if(planCode==="base"&&featureCodes.length>0)return fail("Premium API features require the premium plan.",400);
  try{
-  const apps=await supabaseAdmin<any[]>(`api_applications?id=eq.${encodeURIComponent(applicationId)}&select=id,organization_id,status&limit=1`);
+  const apps=await supabaseAdmin<ApplicationRow[]>(`api_applications?id=eq.${encodeURIComponent(applicationId)}&select=id,organization_id,status&limit=1`);
   if(!apps[0])return fail("Application not found.",404);
-  const orgs=await supabaseAdmin<any[]>(`api_organizations?id=eq.${encodeURIComponent(apps[0].organization_id)}&select=status&limit=1`);
+  const orgs=await supabaseAdmin<OrganizationRow[]>(`api_organizations?id=eq.${encodeURIComponent(apps[0].organization_id)}&select=status&limit=1`);
   if(subscriptionStatus==="active"&&(apps[0].status!=="active"||orgs[0]?.status!=="active"))return fail("Activate the organisation and application before activating its subscription.",409);
   await supabaseAdmin("api_subscriptions?on_conflict=application_id",{
    method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},
    body:JSON.stringify([{application_id:applicationId,plan_code:planCode,status:subscriptionStatus,approved_by:user.id,current_period_start:body?.current_period_start||null,current_period_end:body?.current_period_end||null}])
   });
-  const existingTranslations=await supabaseAdmin<any[]>(`api_translation_entitlements?application_id=eq.${encodeURIComponent(applicationId)}&select=id,translation_code`);
+  const existingTranslations=await supabaseAdmin<TranslationRow[]>(`api_translation_entitlements?application_id=eq.${encodeURIComponent(applicationId)}&select=id,translation_code`);
   if(existingTranslations.length)await supabaseAdmin(`api_translation_entitlements?application_id=eq.${encodeURIComponent(applicationId)}`,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({status:"revoked"})});
   if(translationCodes.length)await supabaseAdmin("api_translation_entitlements?on_conflict=application_id,translation_code",{
    method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},
