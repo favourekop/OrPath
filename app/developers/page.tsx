@@ -1,3 +1,4 @@
+import Link from "next/link";
 import "./developers.css";
 
 const services = [
@@ -32,7 +33,7 @@ export default function DevelopersPage() {
   return (
     <main className="dev-page">
       <header className="dev-nav">
-        <a className="dev-brand" href="/">
+        <Link className="dev-brand" href="/">
           <span className="dev-brand-mark"><img src="/icon.svg" alt="OrPath logo"/></span>
           <span>orpath<span className="dev-brand-dot">.</span><small>LET THE WORD LEAD</small></span>
         </a>
@@ -110,7 +111,7 @@ export default function DevelopersPage() {
       </section>
 
       <footer className="dev-footer">
-        <a className="dev-brand" href="/"><span className="dev-brand-mark"><img src="/icon.svg" alt="OrPath logo"/></span><span>orpath<span className="dev-brand-dot">.</span><small>LET THE WORD LEAD</small></span></a>
+        <a className="dev-brand" href="/"><span className="dev-brand-mark"><img src="/icon.svg" alt="OrPath logo"/></span><span>orpath<span className="dev-brand-dot">.</span><small>LET THE WORD LEAD</small></span></Link>
         <span>Scripture. Connected. Everywhere.</span>
         <a href="/developers/portal">Partner workspace ↗</a>
         <span>© {new Date().getFullYear()} OrPath</span>
