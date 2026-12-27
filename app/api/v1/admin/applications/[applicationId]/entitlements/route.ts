@@ -15,6 +15,7 @@ export async function PATCH(request:NextRequest,context:{params:Promise<{applica
  const body=await request.json().catch(()=>null);
  const planCode=body?.plan_code==="premium"?"premium":"base";
  const subscriptionStatus=["pending","active","suspended","cancelled","expired"].includes(body?.subscription_status)?body.subscription_status:"pending";
+ const entitlementStatus=subscriptionStatus==="active"?"active":subscriptionStatus==="pending"?"pending":"revoked";
  const translationCodes=Array.isArray(body?.translation_codes)?body.translation_codes.filter((x:unknown)=>typeof x==="string"&&/^[A-Z0-9_-]{2,20}$/.test(x)): [];
  const featureCodes=Array.isArray(body?.feature_codes)?body.feature_codes.filter((x:unknown)=>typeof x==="string"&&/^[a-z0-9:_-]{2,60}$/.test(x)): [];
  if(planCode==="base"&&translationCodes.length>1)return fail("Base access can include only one Bible translation.",400);
@@ -33,12 +34,12 @@ export async function PATCH(request:NextRequest,context:{params:Promise<{applica
   if(existingTranslations.length)await supabaseAdmin(`api_translation_entitlements?application_id=eq.${encodeURIComponent(applicationId)}`,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({status:"revoked"})});
   if(translationCodes.length)await supabaseAdmin("api_translation_entitlements?on_conflict=application_id,translation_code",{
    method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},
-   body:JSON.stringify(translationCodes.map((code:string)=>({application_id:applicationId,translation_code:code,access_tier:planCode,status:"active",granted_by:user.id,granted_at:new Date().toISOString()})))
+   body:JSON.stringify(translationCodes.map((code:string)=>({application_id:applicationId,translation_code:code,access_tier:planCode,status:entitlementStatus,granted_by:user.id,granted_at:entitlementStatus==="active"?new Date().toISOString():null})))
   });
   await supabaseAdmin(`api_feature_entitlements?application_id=eq.${encodeURIComponent(applicationId)}`,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({status:"revoked"})});
   if(featureCodes.length)await supabaseAdmin("api_feature_entitlements?on_conflict=application_id,feature_code",{
    method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},
-   body:JSON.stringify(featureCodes.map((code:string)=>({application_id:applicationId,feature_code:code,status:"active",granted_by:user.id,granted_at:new Date().toISOString()})))
+   body:JSON.stringify(featureCodes.map((code:string)=>({application_id:applicationId,feature_code:code,status:entitlementStatus,granted_by:user.id,granted_at:entitlementStatus==="active"?new Date().toISOString():null})))
   });
   await supabaseAdmin("api_audit_logs",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify([{organization_id:apps[0].organization_id,actor_user_id:user.id,action:"application.entitlements_updated",resource_type:"application",resource_id:applicationId,metadata:{plan_code:planCode,subscription_status:subscriptionStatus,translation_codes:translationCodes,feature_codes:featureCodes}}])}).catch(()=>undefined);
   return NextResponse.json({data:{application_id:applicationId,plan_code:planCode,subscription_status:subscriptionStatus,translation_codes:translationCodes,feature_codes:featureCodes}},{headers:{"Cache-Control":"no-store"}});
