@@ -521,6 +521,51 @@
           }
         }
       }
+    },
+    "/developer/session": {
+      "post": {
+        "summary": "Sign in to the partner developer portal",
+        "description": "Exchanges a verified Supabase Auth email and password for a developer access token. Partner access still requires OrPath approval.",
+        "operationId": "createDeveloperSession",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "format": "password"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Developer session access token."
+          },
+          "400": {
+            "description": "Email and password are required."
+          },
+          "401": {
+            "description": "Credentials are invalid or email verification is incomplete."
+          },
+          "503": {
+            "description": "Developer sign-in is not configured."
+          }
+        }
+      }
     }
   },
   "components": {
