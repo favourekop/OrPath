@@ -4,7 +4,7 @@ import { getAuthenticatedUser, isApiDatabaseConfigured, supabaseAdmin } from "@/
 export const dynamic = "force-dynamic";
 
 type Membership = { role: string };
-type Application = { id: string; organization_id: string; name: string; description: string | null; environment: string; status: string; created_at: string };
+type Application = { id: string; organization_id: string; name: string; description: string | null; integration_type: string; environment: string; status: string; created_at: string };
 
 function fail(message: string, status: number) {
   return NextResponse.json({ error: { message } }, { status, headers: { "Cache-Control": "no-store" } });
@@ -29,7 +29,7 @@ export async function GET(request: NextRequest, context: { params: Promise<{ org
     const user = await authorize(request, organizationId);
     if (!user) return fail("A valid owner or administrator session is required.", 401);
     const applications = await supabaseAdmin<Application[]>(
-      `api_applications?organization_id=eq.${encodeURIComponent(organizationId)}&select=id,organization_id,name,description,environment,status,created_at&order=created_at.desc`
+      `api_applications?organization_id=eq.${encodeURIComponent(organizationId)}&select=id,organization_id,name,description,integration_type,environment,status,created_at&order=created_at.desc`
     );
     return NextResponse.json({ data: applications }, { headers: { "Cache-Control": "no-store" } });
   } catch {
@@ -47,6 +47,8 @@ export async function POST(request: NextRequest, context: { params: Promise<{ or
     const name = typeof body?.name === "string" ? body.name.trim() : "";
     const description = typeof body?.description === "string" ? body.description.trim().slice(0, 500) : null;
     const environment = ["development", "staging", "production"].includes(body?.environment) ? body.environment : "development";
+    const integrationTypes = new Set(["bible_app", "devotional_platform", "church_management", "worship_presentation", "gospel_broadcasting", "ministry_website", "other"]);
+    const integrationType = integrationTypes.has(body?.integration_type) ? body.integration_type : "other";
     const websiteUrl = typeof body?.website_url === "string" ? body.website_url.trim() : null;
     if (name.length < 2 || name.length > 120) return fail("Application name must be between 2 and 120 characters.", 400);
     if (websiteUrl && (!/^https:\/\//i.test(websiteUrl) || websiteUrl.length > 300)) return fail("Website URL must be a valid HTTPS URL.", 400);
@@ -54,13 +56,13 @@ export async function POST(request: NextRequest, context: { params: Promise<{ or
     const applications = await supabaseAdmin<Application[]>("api_applications?select=id,organization_id,name,description,environment,status,created_at", {
       method: "POST",
       headers: { Prefer: "return=representation" },
-      body: JSON.stringify([{ organization_id: organizationId, name, description, environment, website_url: websiteUrl, created_by: user.id }]),
+      body: JSON.stringify([{ organization_id: organizationId, name, description, integration_type: integrationType, environment, website_url: websiteUrl, created_by: user.id }]),
     });
     const application = applications[0];
     await supabaseAdmin("api_audit_logs", {
       method: "POST",
       headers: { Prefer: "return=minimal" },
-      body: JSON.stringify([{ organization_id: organizationId, actor_user_id: user.id, action: "application.created", resource_type: "application", resource_id: application.id, metadata: { environment } }]),
+      body: JSON.stringify([{ organization_id: organizationId, actor_user_id: user.id, action: "application.created", resource_type: "application", resource_id: application.id, metadata: { environment, integration_type: integrationType } }]),
     }).catch(() => undefined);
     return NextResponse.json({ data: application }, { status: 201, headers: { "Cache-Control": "no-store" } });
   } catch {
