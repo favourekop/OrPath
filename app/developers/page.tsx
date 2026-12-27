@@ -36,7 +36,7 @@ export default function DevelopersPage() {
         <Link className="dev-brand" href="/">
           <span className="dev-brand-mark"><img src="/icon.svg" alt="OrPath logo"/></span>
           <span>orpath<span className="dev-brand-dot">.</span><small>LET THE WORD LEAD</small></span>
-        </a>
+        </Link>
         <nav aria-label="Developer navigation">
           <a href="#services">Services</a>
           <a href="#integration">Integration</a>
