@@ -5,7 +5,7 @@ export async function PATCH(request:NextRequest,context:{params:Promise<{resourc
  const token=request.headers.get("authorization")?.match(/^Bearer\s+(.+)$/i)?.[1];
  if(!token)return NextResponse.json({error:{message:"Super Admin session required."}},{status:401});
  const user=await getAuthenticatedUser(token);
- if(!isOrPathSuperAdmin(user))return NextResponse.json({error:{message:"OrPath Super Admin access is required."}},{status:403});
+ if(!user||!isOrPathSuperAdmin(user))return NextResponse.json({error:{message:"OrPath Super Admin access is required."}},{status:403});
  if(!isApiDatabaseConfigured())return NextResponse.json({error:{message:"Database is not configured."}},{status:503});
  const {resource,id}=await context.params;
  const table=resource==="applications"?"api_applications":resource==="organizations"?"api_organizations":null;
