@@ -4,6 +4,7 @@ import { authenticateOrPathApiKey, type ApiKeyContext } from "@/lib/orpath-api/a
 import { supabaseAdmin } from "@/lib/orpath-api/supabase-admin";
 const BASE="https://rest.api.bible/v1";
 export type TranslationAccess={translation_code:string;access_tier:string};
+type ProviderBible={id:string;name:string;abbreviation?:string};
 export async function getScriptureAccess(request:NextRequest,translationCode:string){
  if(process.env.ORPATH_PARTNER_SCRIPTURE_ENABLED!=="true")return {response:NextResponse.json({error:{message:"Partner Scripture delivery is not enabled. OrPath is completing provider licensing review."}},{status:503,headers:{"Cache-Control":"no-store"}})} as const;
  const key=await authenticateOrPathApiKey(request.headers.get("authorization"),"scripture:read");
@@ -16,10 +17,10 @@ export async function getScriptureAccess(request:NextRequest,translationCode:str
 export async function findProviderBible(translationCode:string){
  const response=await fetch(BASE+"/bibles?language=eng&include-full-details=true",{headers:{"api-key":process.env.API_BIBLE_KEY!,Accept:"application/json"},next:{revalidate:3600}});
  if(!response.ok)throw new Error("Scripture provider catalogue request failed.");
- const body=await response.json();
- const items=Array.isArray(body?.data)?body.data:[];
+ const body=await response.json() as {data?:ProviderBible[]};
+ const items=Array.isArray(body.data)?body.data:[];
  const code=translationCode.toUpperCase();
- const bible=items.find((x:any)=>(x.abbreviation||"").toUpperCase()===code);
+ const bible=items.find((item)=> (item.abbreviation||"").toUpperCase()===code);
  if(!bible)throw new Error("The entitled translation is not currently available from the configured provider.");
  return bible;
 }
