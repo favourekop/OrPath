@@ -14,7 +14,7 @@ export async function GET(request:NextRequest){
   const user=await adminUser(request);if(!user)return fail("OrPath Super Admin access is required.",403);
   const [organizations,applications,keys,usage,subscriptions,translations,features,plans]=await Promise.all([
    supabaseAdmin<any[]>("api_organizations?select=id,name,slug,organization_type,status,created_at&order=created_at.desc&limit=100"),
-   supabaseAdmin<any[]>("api_applications?select=id,organization_id,name,environment,status,website_url,created_at&order=created_at.desc&limit=100"),
+   supabaseAdmin<any[]>("api_applications?select=id,organization_id,name,integration_type,environment,status,website_url,created_at&order=created_at.desc&limit=100"),
    supabaseAdmin<any[]>("api_keys?select=id,application_id,label,key_prefix,scopes,status,last_used_at,created_at&order=created_at.desc&limit=100"),
    supabaseAdmin<any[]>("api_usage_events?select=id&limit=1000"),
    supabaseAdmin<any[]>("api_subscriptions?select=id,application_id,plan_code,status,current_period_start,current_period_end&order=created_at.desc&limit=100"),
