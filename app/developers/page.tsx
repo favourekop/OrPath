@@ -82,7 +82,7 @@ export default function DevelopersPage() {
         <div>
           <div className="dev-kicker">A CLEAR PATH TO INTEGRATION</div>
           <h2>From first request<br /><em>to meaningful impact.</em></h2>
-          <p>OrPath is free to use as a Bible app. API access is a separate partner service; availability, pricing and permissions depend on integration purpose, provider licensing and the access plan approved by OrPath.</p>
+          <p>OrPath is free to use as a Bible app. API access is a separate partner service; availability, pricing and permissions depend on integration purpose, provider licensing and the access plan approved by OrPath.</p><div className="dev-integration-types"><span>Bible apps</span><span>Devotional platforms</span><span>Church management</span><span>Worship presentation</span><span>Gospel broadcasting</span><small>Potential integration targets include EasyWorship and Plumux Studio; each requires technical and licensing review.</small></div>
         </div>
         <div className="dev-steps">
           {steps.map(([number, title, description]) => (
