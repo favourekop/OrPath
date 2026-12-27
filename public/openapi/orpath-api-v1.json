@@ -3,7 +3,7 @@
   "info": {
     "title": "OrPath API",
     "version": "1.0.0",
-    "description": "OrPath personalised API v1: partner organisations, applications, scoped credentials, entitled translation discovery, Scripture chapter retrieval and search. Partner Scripture delivery is disabled by default and requires written provider licensing approval plus ORPATH_PARTNER_SCRIPTURE_ENABLED=true."
+    "description": "OrPath personalised API v1 for Bible apps, devotional platforms, church software, worship presentation and gospel broadcasting integrations. Partner Scripture delivery is disabled by default and requires written provider licensing approval plus ORPATH_PARTNER_SCRIPTURE_ENABLED=true."
   },
   "servers": [
     {
@@ -471,6 +471,56 @@
           }
         }
       }
+    },
+    "/developer/register": {
+      "post": {
+        "summary": "Register a partner developer account",
+        "description": "Creates a Supabase Auth account. Email verification is required before sign-in. Organization and application access remain subject to OrPath approval.",
+        "operationId": "registerDeveloper",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "full_name",
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "full_name": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 80
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 12,
+                    "maxLength": 128
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Generic registration response; check email for verification instructions."
+          },
+          "400": {
+            "description": "Invalid registration input."
+          },
+          "503": {
+            "description": "Registration service is not configured."
+          }
+        }
+      }
     }
   },
   "components": {
@@ -526,6 +576,8 @@
               "ministry",
               "developer",
               "education",
+              "worship_software",
+              "broadcaster",
               "other"
             ]
           }
@@ -557,6 +609,19 @@
           "website_url": {
             "type": "string",
             "format": "uri"
+          },
+          "integration_type": {
+            "type": "string",
+            "enum": [
+              "bible_app",
+              "devotional_platform",
+              "church_management",
+              "worship_presentation",
+              "gospel_broadcasting",
+              "ministry_website",
+              "other"
+            ],
+            "default": "other"
           }
         }
       },
