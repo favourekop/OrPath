@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
     const body = await request.json().catch(() => null);
     const name = typeof body?.name === "string" ? body.name.trim() : "";
     const slug = typeof body?.slug === "string" ? body.slug.trim().toLowerCase() : "";
-    const types = new Set(["publisher", "church", "ministry", "developer", "education", "other"]);
+    const types = new Set(["publisher", "church", "ministry", "developer", "education", "worship_software", "broadcaster", "other"]);
     const organizationType = types.has(body?.organization_type) ? body.organization_type : "publisher";
     if (name.length < 2 || name.length > 120) return fail("Organization name must be between 2 and 120 characters.", 400);
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || slug.length > 80) return fail("Use a URL-friendly organization slug.", 400);
