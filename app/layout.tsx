@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "OrPath — Let the Word Lead",
   description: "A thoughtful home for Scripture, daily devotionals, prayer, and spiritual growth.",
   applicationName: "OrPath",
+  other: {
+    "testmybuild-site-verification": "tmb-0pgv3mnx693n",
+  },
   appleWebApp: { capable: true, statusBarStyle: "default", title: "OrPath" },
 };
 
