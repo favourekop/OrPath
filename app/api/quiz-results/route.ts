@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Sign in to save your quiz result." }, { status: 401 });
   const body = await request.json().catch(() => null);
-  if (!body || typeof body.quiz_date !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(body.quiz_date)
+  if (!body || typeof body.quiz_date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(body.quiz_date)
     || !Number.isInteger(body.score) || !Number.isInteger(body.total_questions)
     || body.score < 0 || body.total_questions < 1 || body.score > body.total_questions
     || !Array.isArray(body.answers) || body.answers.length !== body.total_questions) {
