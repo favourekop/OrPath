@@ -41,7 +41,7 @@ export default function DailyExperience() {
    const {data}=await supabase.from("reading_progress").select("book_id,chapter_id,completed_at").eq("user_id",user.id).order("completed_at",{ascending:false}).limit(300);
    const grouped=new Map<string,{book:string;chapter:number;count:number;latest:string}>();
    for(const row of data||[]){
-    if(!row.book_id||["daily-checkin","orpath-plan"].includes(row.book_id)||row.bible_id==="orpath-checkin"||row.bible_id==="orpath-plan")continue;
+    if(!row.book_id||["daily-checkin","orpath-plan","orpath-checkin"].includes(row.book_id))continue;
     const book=bookNames[row.book_id]||row.book_id;const chapter=Number(String(row.chapter_id||"").split(".").pop());
     if(!Number.isFinite(chapter)||chapter<1)continue;
     const key=book+"-"+chapter;const old=grouped.get(key);
