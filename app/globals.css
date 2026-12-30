@@ -832,3 +832,17 @@ html.dark .quiz-feedback{background:rgba(48,76,52,.55);border-color:rgba(177,211
 @media(max-width:600px){
   .brand > .brand-mark::after{top:0!important;right:-2px!important;width:40px!important;height:34px!important}
 }
+
+
+/* Christmas mascot identity: the OrPath mark becomes a small person holding Scripture and wearing the Santa cap. */
+.brand-mark{
+  background:transparent!important;
+  background-image:url('/orpath-santa-mascot.svg')!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  background-size:contain!important;
+  border-radius:0!important;
+  overflow:visible!important;
+}
+.brand-mark>*{visibility:hidden!important}
+.brand-mark::after{display:none!important;content:none!important}
