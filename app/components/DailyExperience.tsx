@@ -55,8 +55,8 @@ export default function DailyExperience() {
  function answer(value:string){if(answers[questionIndex]!==undefined)return;setAnswers(prev=>{const next=[...prev];next[questionIndex]=value;return next;});}
  async function finishQuiz(){
   setFinished(true);setBusy(true);
-  try{const supabase=createClient();const {data:{user}}=await supabase.auth.getUser();if(user)await supabase.from("user_activity").insert({user_id:user.id,activity_type:"daily_scripture_quiz",metadata:{score:quizScore,total:questions.length,date:today}});}
-  catch(error){console.error("Could not save quiz activity",error);}finally{setBusy(false);}
+  try{window.localStorage.setItem("orpath-quiz-result-"+today,JSON.stringify({score:quizScore,total:questions.length,answers,completedAt:new Date().toISOString()}));}
+  finally{setBusy(false);}
  }
  if(pathname!=="/")return null;
  return <div style={{display:"grid",gap:18,marginTop:22}}>
