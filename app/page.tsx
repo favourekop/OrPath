@@ -355,7 +355,7 @@ export default function HomePage() {
             </div>
             <div className="lower-grid">
               <section className="reflection-panel"><div className="panel-heading"><div><span className="section-kicker">PAUSE & REFLECT</span><h2>A thought to carry</h2></div><span className="small-spark"><Sparkles size={17}/></span></div><p className="reflection-quote">“You do not have to see the whole road to take the next faithful step.”</p><p className="reflection-note">Where might God be inviting you to trust Him with your next step today?</p><button className="outline-button" onClick={() => setShowPrayer(true)}>Write your reflection <ArrowRight size={15}/></button></section>
-              <section className="continue-panel"><div className="panel-heading"><div><span className="section-kicker">A PATH THROUGH SCRIPTURE</span><h2>Continue exploring</h2></div><BookMarked size={19} className="muted-icon"/></div><button className="book-row" onClick={() => {setActiveBook("Psalms");setActiveChapter(23);nav("Read");}}><span className="book-thumb psalms">Ps</span><span><strong>Psalms</strong><small>A song for every season</small></span><ArrowRight size={16}/></button><button className="book-row" onClick={() => {setActiveBook("John");setActiveChapter(1);nav("Read");}}><span className="book-thumb john">Jn</span><span><strong>John</strong><small>Meet Jesus, the Word made flesh</small></span><ArrowRight size={16}/></button><button className="book-row" onClick={() => {setActiveBook("Proverbs");setActiveChapter(3);nav("Read");}}><span className="book-thumb prov">Pr</span><span><strong>Proverbs</strong><small>Wisdom for everyday life</small></span><ArrowRight size={16}/></button></section>
+              
             </div>
           </>}
 
