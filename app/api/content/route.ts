@@ -6,7 +6,7 @@ export async function GET(request:NextRequest){
  const key=process.env.SUPABASE_SERVICE_ROLE_KEY;
  if(!url||!key)return NextResponse.json({error:"Published content feed is not configured."},{status:503});
  const type=request.nextUrl.searchParams.get("type");
- const allowed=["daily_verse","devotional","featured_scripture","reading_journey","announcement"];
+ const allowed=["daily_verse","devotional","featured_scripture","reading_journey","announcement","popup"];
  if(type&&!allowed.includes(type))return NextResponse.json({error:"Invalid content type."},{status:400});
  const db=createClient(url,key,{auth:{autoRefreshToken:false,persistSession:false}});
  const now=new Date().toISOString();
