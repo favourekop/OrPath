@@ -35,7 +35,7 @@ export default function DailyExperience() {
    setAdminPopups(rows);
    const active=rows.find(x=>x.payload?.popup_enabled!==false);
    if(active&&!window.localStorage.getItem("orpath-popup-"+active.id)){setDailyPopup(active);setPopupOpen(true);setQuizOpen(false);}else if(!seen){setQuizOpen(true);}
-  }).catch(()=>{});
+  }).catch(()=>{if(!seen)setQuizOpen(true);});
   (async()=>{
    const supabase=createClient();const {data:{user}}=await supabase.auth.getUser();if(!user)return;
    const savedResponse=await fetch("/api/quiz-results?date="+today,{cache:"no-store"}).catch(()=>null);if(savedResponse?.ok){const savedData=await savedResponse.json();const attempt=savedData?.attempts?.[0];if(attempt)setQuizSaved({score:attempt.score,total_questions:attempt.total_questions});}
