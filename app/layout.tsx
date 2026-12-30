@@ -4,6 +4,7 @@ import OfflineSupport from "./components/OfflineSupport";
 import SiteFooterGate from "./components/SiteFooterGate";
 import { ThemeProvider } from "./components/ThemeProvider";
 import NativeAppBridge from "./components/NativeAppBridge";
+import DailyExperience from "./components/DailyExperience";
 import { PostHogProvider } from "./providers";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
       </head>
       <body>
-        <ThemeProvider><PostHogProvider><NativeAppBridge />{children}<SiteFooterGate /><OfflineSupport /><Analytics /><SpeedInsights /></PostHogProvider></ThemeProvider>
+        <ThemeProvider><PostHogProvider><NativeAppBridge />{children}<DailyExperience /><SiteFooterGate /><OfflineSupport /><Analytics /><SpeedInsights /></PostHogProvider></ThemeProvider>
       </body>
     </html>
   );
