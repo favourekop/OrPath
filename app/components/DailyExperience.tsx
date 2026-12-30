@@ -16,7 +16,7 @@ const questions: QuizQuestion[] = [
  {type:"truefalse",prompt:"Proverbs is found in the New Testament.",reference:"Bible book placement",options:["True","False"],answer:"False",explanation:"Proverbs is a book of the Old Testament."},
  {type:"multiple",prompt:"Who was swallowed by a great fish?",reference:"Jonah 1:17",options:["Elijah","Jonah","Peter","Job"],answer:"Jonah",explanation:"Jonah spent three days and nights inside the great fish."},
  {type:"blank",prompt:"I can do all things through Christ which ____ me.",reference:"Philippians 4:13 · KJV",options:["strengtheneth","teaches","guides","keeps"],answer:"strengtheneth",explanation:"Paul points to Christ as the source of strength."},
- {type:"multiple",prompt:"Which Gospel begins with “In the beginning was the Word”?",reference:"John 1:1",options:["Matthew","Mark","Luke","John"],answer:"John",explanation:"John opens by declaring the Word’s eternal existence."}
+ {type:"multiple",prompt:"Which Gospel begins with “In the beginning was the Word”?",reference:"John 1:1",options:["Matthew","Mark","Luke","John"],answer:"John",explanation:"John opens by declaring the Word’s eternal existence."},
 
  {type:"multiple",prompt:"Who interpreted Pharaoh’s dreams in Egypt?",reference:"Genesis 41:14–16",options:["Joseph","Daniel","Moses","Aaron"],answer:"Joseph",explanation:"God gave Joseph wisdom to interpret Pharaoh’s dreams."},
  {type:"multiple",prompt:"Who led the Israelites out of Egypt?",reference:"Exodus 3:10",options:["Joshua","Moses","Samuel","Caleb"],answer:"Moses",explanation:"God called Moses to lead His people out of slavery."},
