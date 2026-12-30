@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 export const runtime = "nodejs";
-const types=["daily_verse","devotional","featured_scripture","reading_journey","announcement"];
+const types=["daily_verse","devotional","featured_scripture","reading_journey","announcement","popup"];
 const statuses=["draft","published","archived"];
 async function authorize() {
  const session=await createClient();
