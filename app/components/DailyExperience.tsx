@@ -18,7 +18,7 @@ const questions: QuizQuestion[] = [
  {type:"blank",prompt:"I can do all things through Christ which ____ me.",reference:"Philippians 4:13 · KJV",options:["strengtheneth","teaches","guides","keeps"],answer:"strengtheneth",explanation:"Paul points to Christ as the source of strength."},
  {type:"multiple",prompt:"Which Gospel begins with “In the beginning was the Word”?",reference:"John 1:1",options:["Matthew","Mark","Luke","John"],answer:"John",explanation:"John opens by declaring the Word’s eternal existence."}
 ];
-const bookNames: Record<string,string> = {PSA:"Psalms",PRO:"Proverbs",JHN:"John",GEN:"Genesis",MAT:"Matthew",ROM:"Romans",ISA:"Isaiah",LUK:"Luke",1CO:"1 Corinthians",EPH:"Ephesians",HEB:"Hebrews",JAS:"James"};
+const bookNames: Record<string,string> = {PSA:"Psalms",PRO:"Proverbs",JHN:"John",GEN:"Genesis",MAT:"Matthew",ROM:"Romans",ISA:"Isaiah",LUK:"Luke","1CO":"1 Corinthians",EPH:"Ephesians",HEB:"Hebrews",JAS:"James"};
 type Popup = {id:string;title:string;body:string;scripture_reference:string|null;payload?:Record<string,unknown>|null};
 export default function DailyExperience() {
  const pathname=usePathname();
