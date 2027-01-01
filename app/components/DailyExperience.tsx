@@ -48,7 +48,8 @@ export default function DailyExperience() {
  const [history,setHistory]=useState<Array<{book:string;chapter:number;count:number;latest:string}>>([]);
  const [quizOpen,setQuizOpen]=useState(false),[questionIndex,setQuestionIndex]=useState(0),[answers,setAnswers]=useState<string[]>([]),[finished,setFinished]=useState(false),[dailyPopup,setDailyPopup]=useState<Popup|null>(null),[popupOpen,setPopupOpen]=useState(false),[adminPopups,setAdminPopups]=useState<Popup[]>([]),[popupIndex,setPopupIndex]=useState(0);
  const [busy,setBusy]=useState(false),[quizSaved,setQuizSaved]=useState<{score:number;total_questions:number}|null>(null),[quizSaveError,setQuizSaveError]=useState("");
- const today=new Date().toISOString().slice(0,10);
+ const now=new Date();
+ const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
  useEffect(()=>{
   if(pathname!=="/")return;
   const seen=window.localStorage.getItem("orpath-daily-experience-"+today);
@@ -75,11 +76,14 @@ export default function DailyExperience() {
   })();
  },[pathname,today]);
  const dailyQuestions=useMemo(()=>{
+  // Stable master ordering plus a ten-question daily window guarantees rotation.
   const pool=[...questions];
-  let seed=0;for(const char of today)seed=(seed*31+char.charCodeAt(0))>>>0;
+  let seed=20270101;
   const random=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
   for(let i=pool.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-  return pool.slice(0,10);
+  const dayNumber=Math.floor(new Date(today+"T12:00:00").getTime()/86400000);
+  const start=(dayNumber*10)%pool.length;
+  return Array.from({length:Math.min(10,pool.length)},(_,i)=>pool[(start+i)%pool.length]);
  },[today]);
  const quizScore=useMemo(()=>answers.reduce((sum,a,i)=>sum+(a===dailyQuestions[i]?.answer?1:0),0),[answers,dailyQuestions]);
  const current=dailyQuestions[questionIndex];
